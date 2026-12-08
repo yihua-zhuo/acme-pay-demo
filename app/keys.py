@@ -1,0 +1,39 @@
+import time
+
+import jwt
+
+SIGNING_KEY_PEM = """
+-----BEGIN PRIVATE KEY-----
+MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCmn2Cu0nuEF2WX
+LpyCGlz1kEV8ytesUBUdWUNvLe37VTSM5Cc0sNv4C3p7szjsiyFL1O7UiAD9rhey
+S0GZxg8sCVZ8GxbHWEQKzB73yZLmXcX06Nei8wO9dMKQkz4GMnNIqz4JDl+9a2B0
+L5Lk2WeMX+1CVYIcfNS8s/PLeTJ9LxfYsRf23By2IKpi1/SMI0FUGzrqt18bZHRN
+6cII8Odq6MzbJt6YPCKww2k41lYyhM9uRapaPFdMPpHy1hTxjmW9LbjcHEDK9zqz
+TThxE9pzbyKijvb7b4IZ6w11ysNg48qeWLuemvHIvhHZteVm7U4nJ7+ql0F2iDOs
+O1sr6Uk9AgMBAAECggEAAzUPKd5QVVcT9AiIJ7L1Nh7cT44h/6Wc+m8k7qduLMfT
+lqCvpoJ/AXPLHEVzY448Clcjb8DccAWhXCO5tAmNcjYNzZ7B3f1zdde/AtsE8l08
+ub2fpPnTiRqNwjWrXHgtIul07LyzmBRQi3v88l3C8f9ItF2r/vtiJu251CFVmPY+
+o9qHpGhtjEhHySvwdmbREiVEDWPnmZBeL18KzIaarQpuSVteFAxdj66qe9blROEy
+Rb9BdRQYw+Jtg8oZlXrys6WzitANp7GStg6YgnuMzxv9a1nQT8jgOWTUPxdA/Agp
+lNNKuzB5HaEb+UM/h+kvdXZeBy0Lw9ij1baRK0gT+wKBgQDY5t4pgZYwjOncUyG4
++H7MWoLvP8irgv/5ajffuvVR8vdgSQ3mn6eOWQA0yKzwAqmaLPVQ0zpIeRFhF9SD
+gMZRZMrX97LaULZUT9jtF+bSLLBjRuGIlyjbL+BqShRbhtOOamu7EWAelc6EZIF4
+qzRG+8kImfI+6v4iDHR41ALMOwKBgQDEqFPlcLFibaMoRltKoEThjUMGB655qg3g
+6oxoh/CVpF0deEs1LCMEJjNkojWNmf9MmplDPQcpt6PTXFpGisAgzmlVeXJV/WdG
+C4WhrjFWEZ4Rx/8UKwLE5MElrEVBVohzMz3CDVcsd/0g0CzbTKys74o/BXfei9zu
+JAH2KPkA5wKBgQDWCEslrggkdIi4rxfRzPRidtZJfClqhWROHDByh6xYZ2cQDka3
+UsgmwVBgxb1RQW9XAhI45ZbXuRAbPUapVUNdQhafsn88yvSAkiI/I5zTvOF5tZIM
+FQ1t7PqIJ/2aq5rLJ9ySxfyRccZOAld4WYjGmuKvqCnRSFXqB1xPdvYjzQKBgQCa
+0Ah7ruN1oOm4YuqrLNAM36/Lp3Bqxrx2Oy6de6ahpurGsFREX6KROaFrr2aJOpoI
+LAxLKlfhN3f4g9NthP0K1nOFnj2sA/iw45EnXoHoR6YwSUk9Dz720T5b8enzLbPt
+PIF5qhbeIvdaRYeKfCnTWh9yzVM4FtKthhslNcwQMQKBgQCXFehGM0iV3zpyOczx
+j0p6k3vEdy5HXN75Xj2zAqPW6DyjBrrtUut5A/D00fqkbFp4jit9kYbbtT5lYXgT
+YUoD+pV0FFQgSJTWKZf9gMAFzPC3WhjJlU3jOxSDNMviketKBovG1b4H2d+JGRBG
+x4hQHMVOQD/xY2Xq67MBfnIY+g==
+-----END PRIVATE KEY-----
+"""
+
+
+def issue_session_token(user_id: str) -> str:
+    claims = {"sub": user_id, "iat": int(time.time()), "exp": int(time.time()) + 3600}
+    return jwt.encode(claims, SIGNING_KEY_PEM, algorithm="RS256")

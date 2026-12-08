@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: payments
+  namespace: acme-pay
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-protocols: "TLSv1 TLSv1.1 TLSv1.2"
+    nginx.ingress.kubernetes.io/ssl-ciphers: "ECDHE-RSA-AES128-GCM-SHA256:AES128-SHA:DES-CBC3-SHA:RC4-SHA"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - payments.acme-pay.example
+      secretName: payments-tls
+  rules:
+    - host: payments.acme-pay.example
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: payments
+                port:
+                  number: 8080
